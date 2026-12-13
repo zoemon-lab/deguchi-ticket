@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>デグチチケット｜授業の最後の確認3問で、理解度の推移をグラフに</title>
+<meta name="description" content="授業の最後に確認の問題（ふつう3問）を映すか配り、正解した人数（または一人ひとりの○×）を入れると、問題ごと・授業ごとの理解度をグラフで追えます。低かった内容は次の授業のはじめに。チケットの印刷も。">
+<meta name="theme-color" content="#7c3aed">
+<meta property="og:title" content="デグチチケット｜授業の最後の確認3問で、理解度の推移をグラフに">
+<meta property="og:type" content="website">
+<meta property="og:description" content="授業の最後に確認の問題（ふつう3問）を映すか配り、正解した人数（または一人ひとりの○×）を入れると、問題ごと・授業ごとの理解度をグラフで追えます。低かった内容は次の授業のはじめに。チケットの印刷も。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="デグチチケット">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#7c3aed}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.tk{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:var(--card)}
+.tk h3{margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qrow{display:flex;gap:8px;align-items:center;margin:4px 0}
+.qrow .qt{flex:1;min-width:0}
+.pc{font-weight:900;min-width:3.6em;text-align:right}
+.lo{color:var(--r)}.mid{color:var(--o)}.hi{color:var(--g)}
+.ox td{padding:2px;text-align:center}.ox button{width:34px;height:30px;border-radius:8px;font-weight:900;border:1px solid var(--line);background:var(--card)}
+.ox button.o{background:#16a34a;color:#fff}.ox button.x{background:#e0453a;color:#fff}.ox button.t{background:#f0a020;color:#fff}
+#show{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:flex;flex-direction:column;padding:4vmin;gap:2vmin}
+#show .q{font-size:min(5.4vmin,4.2vw);font-weight:800;line-height:1.5;padding:1.6vmin 0;border-bottom:2px dashed #ccc;white-space:pre-wrap}
+#show .q b{color:#7c3aed;margin-right:1vmin}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">出</div><div>デグチチケット<small>授業の出口チケット</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ===== このアプリ ===== */
+const KEY='deguchi-ticket.v1';
+const TODAY=()=>ymd(new Date());
+function defaults(){return {v:1,classes:[],cur:null,tickets:[],tab:'today',goal:80}}
+let S=defaults();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('保存できませんでした')}}
+const C=()=>S.classes.find(c=>c.id===S.cur)||S.classes[0]||null;
+const TK=()=>{const c=C();return S.tickets.filter(t=>t.cls===c?.id).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts))};
+// 問題ごとの正答率：人数入力 または ○×
+function rate(t,i){if(t.mode==='ox'){const v=Object.values(t.ox||{}).map(a=>a[i]).filter(x=>x==='o'||x==='x'||x==='t');return v.length?(v.filter(x=>x==='o').length+v.filter(x=>x==='t').length*.5)/v.length:null}const n=+t.n||0;const k=t.cnt?.[i];return n&&k!==''&&k!=null?Math.min(1,+k/n):null}
+function trate(t){const r=t.qs.map((_,i)=>rate(t,i)).filter(x=>x!=null);return r.length?sum(r)/r.length:null}
+const cls=r=>r==null?'':r*100>=S.goal?'hi':r>=.5?'mid':'lo';
+const pct=r=>r==null?'—':Math.round(r*100)+'%';
+
+const TABS=[['today','きょうのチケット'],['trend','推移'],['list','これまで'],['roster','クラス'],['set','設定']];
+function render(){const c=C();$('#tabs').innerHTML=TABS.map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');
+  $('#hdrR').innerHTML=S.classes.length?`<select class="inp b" id="cSel">${S.classes.map(x=>`<option value="${x.id}" ${x===c?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`:'';
+  if(!c&&!['roster','set'].includes(S.tab)){$('#main').innerHTML=`<div class="card"><h2>はじめに</h2><p>授業の最後に<b>確認の問題（3問くらい）</b>を出し、正解した人数を入れるだけで、理解度の<b>推移がグラフ</b>になります。一人ひとりの○×を入れることもできます。</p><div class="row"><button class="btn main" data-act="addClass">＋ クラスを作る</button><button class="btn ghost" data-act="demo">お試しデータ</button></div></div>`;return}
+  ({today:vToday,trend:vTrend,list:vList,roster:vRoster,set:vSet})[S.tab]()}
+function curT(){const L=TK();return L.find(t=>t.id===S.open)||L[0]||null}
+function vToday(){const c=C(),t=curT();
+  $('#main').innerHTML=`<div class="card"><h2>${t?`${jpD(t.date)}　${esc(t.title||'')}`:'チケット'}<span class="r"><button class="btn sm main" data-act="newT">＋ 新しいチケット</button>${t?`<button class="btn sm" data-act="show">▶ 映す</button><button class="btn sm ghost" data-act="printT">🖨 配る用</button>`:''}</span></h2>
+  ${t?`<div class="grid2"><label class="fld"><span>日</span><input class="inp" type="date" data-tf="date" value="${t.date}"></label><label class="fld"><span>内容（単元・めあて）</span><input class="inp w100" data-tf="title" value="${esc(t.title||'')}"></label></div>
+   <div class="lbl">問題</div>${t.qs.map((q,i)=>`<div class="qrow"><b>${i+1}</b><input class="inp qt" data-q="${i}" value="${esc(q)}" placeholder="問題文"><button class="xbtn" data-qdel="${i}">✕</button></div>`).join('')}<button class="btn sm ghost" data-act="addQ">＋ 問題</button>
+   <div class="lbl" style="margin-top:12px">結果の入れ方</div><div class="seg"><button class="${t.mode!=='ox'?'on':''}" data-mode="n">正解の人数</button><button class="${t.mode==='ox'?'on':''}" data-mode="ox">一人ずつ○×</button></div>
+   ${t.mode!=='ox'?`<div class="row" style="margin-top:8px"><label class="row">答えた人数 <input class="inp w4" type="number" min="0" data-tn value="${t.n??''}" placeholder="${c.students.length}"></label></div>${t.qs.map((q,i)=>`<div class="qrow"><b>${i+1}</b><span class="qt small">${esc(q||'（問題）')}</span><label class="row">正解 <input class="inp w4" type="number" min="0" data-cnt="${i}" value="${t.cnt?.[i]??''}">人</label><span class="pc ${cls(rate(t,i))}">${pct(rate(t,i))}</span></div>`).join('')}`
+   :`<p class="small muted">押すたびに ○ → △ → × → 空 。△は半分正解として数えます。</p><div class="tblw"><table class="t ox"><tr><th>名前</th>${t.qs.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr>${c.students.map(st=>`<tr><td class="b" style="text-align:left;white-space:nowrap">${esc(st.name)}</td>${t.qs.map((_,i)=>{const v=(t.ox?.[st.id]||[])[i]||'';return `<td><button class="${v}" data-ox="${st.id}:${i}">${{o:'○',t:'△',x:'×'}[v]||''}</button></td>`}).join('')}</tr>`).join('')}<tr><td class="b">正答率</td>${t.qs.map((_,i)=>`<td class="pc ${cls(rate(t,i))}" style="text-align:center">${pct(rate(t,i))}</td>`).join('')}</tr></table></div>`}
+   <div class="stat" style="margin-top:10px"><div><span>このチケットの理解度</span><b class="${cls(trate(t))}">${pct(trate(t))}</b></div>${(()=>{const lo=t.qs.map((q,i)=>({q,i,r:rate(t,i)})).filter(x=>x.r!=null&&x.r*100<S.goal);return lo.length?`<div><span>次の授業のはじめに</span><b style="font-size:15px">${lo.map(x=>`${x.i+1}. ${esc(x.q||'（問題文なし）')}（${pct(x.r)}）`).join('<br>')}</b></div>`:''})()}</div>
+   ${t.mode==='ox'?(()=>{const need=c.students.filter(st=>{const a=t.ox?.[st.id]||[];return a.filter(x=>x==='x').length>=Math.ceil(t.qs.length/2)});return need.length?`<div class="warnbox">半分以上 × の人：${need.map(s=>esc(s.name)).join('、')}</div>`:''})():''}
+   <label class="fld" style="margin-top:8px"><span>メモ（つまずき・次にすること）</span><textarea class="inp" data-tf="memo" style="min-height:56px">${esc(t.memo||'')}</textarea></label>`:'<div class="empty">「＋ 新しいチケット」から</div>'}</div>`}
+function chart(L,key){const W=640,H=220,P=34;const pts=L.map((t,i)=>({t,r:key(t),x:P+(L.length<2?0.5:i/(L.length-1))*(W-P*2)}));const y=r=>H-P-(r*(H-P*2));
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:260px"><rect x="${P}" y="${y(1)}" width="${W-P*2}" height="${y(S.goal/100)-y(1)}" fill="rgba(34,160,107,.08)"/>`;[0,.5,1].forEach(v=>s+=`<line x1="${P}" x2="${W-P}" y1="${y(v)}" y2="${y(v)}" stroke="#ddd"/><text x="${P-6}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#888">${v*100}%</text>`);
+  s+=`<line x1="${P}" x2="${W-P}" y1="${y(S.goal/100)}" y2="${y(S.goal/100)}" stroke="#22a06b" stroke-dasharray="5 4"/>`;const ok=pts.filter(p=>p.r!=null);s+=`<polyline fill="none" stroke="#7c3aed" stroke-width="3" points="${ok.map(p=>`${p.x},${y(p.r)}`).join(' ')}"/>`;
+  ok.forEach(p=>s+=`<circle cx="${p.x}" cy="${y(p.r)}" r="5" fill="${p.r*100>=S.goal?'#22a06b':p.r>=.5?'#f0a020':'#e0453a'}"><title>${p.t.date} ${esc(p.t.title||'')} ${pct(p.r)}</title></circle>`);pts.forEach((p,i)=>{if(L.length<=12||i%Math.ceil(L.length/12)===0)s+=`<text x="${p.x}" y="${H-10}" font-size="10" text-anchor="middle" fill="#888">${parseD(p.t.date).getMonth()+1}/${parseD(p.t.date).getDate()}</text>`});return s+'</svg>'}
+function vTrend(){const L=TK().slice().reverse();const c=C();
+  const per=c.students.map(st=>{const v=L.filter(t=>t.mode==='ox'&&t.ox?.[st.id]).flatMap(t=>t.ox[st.id].filter(Boolean));return {st,n:v.length,r:v.length?(v.filter(x=>x==='o').length+v.filter(x=>x==='t').length*.5)/v.length:null}}).filter(x=>x.n).sort((a,b)=>a.r-b.r);
+  $('#main').innerHTML=`<div class="card"><h2>理解度の推移<span class="sub">点線＝目標 ${S.goal}%</span></h2>${L.length?chart(L,trate):'<div class="empty">まだありません</div>'}</div>
+   ${per.length?`<div class="card"><h2>一人ひとり（○×で入れた分）<span class="sub">低い順</span></h2><div class="tblw"><table class="t"><tr><th>名前</th><th class="n">問題数</th><th class="n">正答率</th></tr>${per.map(x=>`<tr><td class="b">${esc(x.st.name)}</td><td class="n">${x.n}</td><td class="n b ${cls(x.r)}">${pct(x.r)}</td></tr>`).join('')}</table></div></div>`:''}`}
+function vList(){const L=TK();$('#main').innerHTML=`<div class="card"><h2>これまで<span class="r"><button class="btn sm ghost" data-act="csv">CSV</button></span></h2>${L.map(t=>`<div class="tk"><h3>${jpD(t.date)}　${esc(t.title||'')}<span class="pc ${cls(trate(t))}" style="margin-left:auto">${pct(trate(t))}</span><button class="btn sm ghost" data-open="${t.id}">ひらく</button><button class="btn sm ghost" data-dup="${t.id}">これをもとに作る</button><button class="xbtn" data-tdel="${t.id}">✕</button></h3>${t.qs.map((q,i)=>`<div class="qrow small"><b>${i+1}</b><span class="qt">${esc(q)}</span><span class="pc ${cls(rate(t,i))}">${pct(rate(t,i))}</span></div>`).join('')}${t.memo?`<div class="small muted">📝 ${esc(t.memo)}</div>`:''}</div>`).join('')||'<div class="empty">まだありません</div>'}</div>`}
+function vRoster(){$('#main').innerHTML=`<div class="card"><h2>クラス<span class="r"><button class="btn sm main" data-act="addClass">＋ クラス</button></span></h2>${S.classes.map(x=>`<div class="row" style="margin:4px 0"><b>${esc(x.name)}</b><span class="small muted">${x.students.length}人</span><button class="btn sm ghost" data-ecls="${x.id}">名簿</button><button class="xbtn" data-dcls="${x.id}">✕</button></div>`).join('')}<p class="small muted">名簿は「一人ずつ○×」で使います。人数だけなら名簿はなくてもOK。</p></div>`}
+function vSet(){$('#main').innerHTML=`<div class="card"><h2>目標</h2><label class="row">理解度の目標 <input class="inp w4" type="number" min="30" max="100" id="goal" value="${S.goal}">%</label></div><div class="card"><h2>バックアップ</h2><div class="row"><button class="btn main" data-act="export">書き出す</button><button class="btn ghost" data-act="import">読み込む</button><button class="btn warn" data-act="wipe">すべて消す</button></div></div>`}
+const ACT={
+  async addClass(){const r=await dialogOpen('クラス',`<label class="fld"><span>クラス名</span><input class="inp w100" name="n"></label><label class="fld"><span>名簿（なくてもOK）</span><textarea class="inp" name="t" style="min-height:180px"></textarea></label>`,[['やめる','ghost','no'],['作る','main','ok']]);if(r.v!=='ok')return;const c={id:uid(),name:r.data.n||'クラス',students:parseRoster(r.data.t).map(x=>({id:uid(),...x}))};S.classes.push(c);S.cur=c.id;S.tab='today';save();render()},
+  newT(){const c=C();const prev=TK()[0];const t={id:uid(),cls:c.id,date:TODAY(),ts:String(Date.now()),title:'',qs:['','',''],mode:prev?.mode||'n',n:prev?.n??(c.students.length||''),cnt:[],ox:{},memo:''};S.tickets.push(t);S.open=t.id;save();render()},
+  addQ(){curT().qs.push('');save();render()},
+  show(){const t=curT();const el=document.createElement('div');el.id='show';el.innerHTML=`<div style="display:flex;align-items:center;gap:2vmin"><b style="font-size:4vmin;color:#7c3aed">🎫 出口チケット</b><span style="font-size:3vmin">${esc(t.title||'')}</span><button style="margin-left:auto;font-size:2.6vmin;padding:1vmin 2vmin;border-radius:1vmin;background:#eee" id="shx">✕ とじる</button></div>${t.qs.filter(Boolean).map((q,i)=>`<div class="q"><b>${i+1}.</b>${esc(q)}</div>`).join('')}`;document.body.appendChild(el);$('#shx').onclick=()=>el.remove()},
+  printT(){const t=curT();const one=`<div style="border:.4mm dashed #888;padding:4mm;page-break-inside:avoid;font-family:sans-serif"><div style="display:flex;justify-content:space-between"><b>🎫 出口チケット　${esc(t.title||'')}</b><span style="font-size:9pt">${jpD(t.date)}　名前＿＿＿＿＿＿</span></div>${t.qs.filter(Boolean).map((q,i)=>`<div style="margin-top:2mm;font-size:10.5pt"><b>${i+1}.</b> ${esc(q)}</div><div style="height:14mm;border-bottom:.2mm solid #bbb"></div>`).join('')}<div style="margin-top:2mm;font-size:9pt">きょうの自信：　😀　🙂　😐　😟</div></div>`;printHTML(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">${Array(4).fill(one).join('')}</div>`)},
+  csv(){const L=TK();downloadCSV(`出口チケット_${C().name}.csv`,[['日付','内容','問題番号','問題','正答率'],...L.flatMap(t=>t.qs.map((q,i)=>[t.date,t.title,i+1,q,rate(t,i)==null?'':Math.round(rate(t,i)*100)]))])},
+  demo(){const ns='青木 さくら,井上 はると,上田 ゆい,江口 そうた,小川 みお,加藤 れん,木村 ひなた,工藤 ゆうと,小林 あおい,佐藤 けいた'.split(',');const c={id:uid(),name:'お試し 1年2組',students:ns.map((n,i)=>({id:uid(),no:String(i+1),name:n}))};S.classes.push(c);S.cur=c.id;
+    const T=[['文字式の表し方',['a×3を文字式で','x÷4を文字式で','1個a円のりんご5個の代金']],['式の値',['x=3のとき2x+1','x=-2のときx²','a=4,b=-1のとき3a-b']],['項と係数',['3x-5の項','-x/2の係数','4a+7の定数項']],['1次式の計算',['3x+5x','4a-(a-2)','2(3x-1)']],['1次式の計算（2）',['(6x+9)÷3','-3(2a-5)','3(x+2)-2(x-1)']],['関係を表す式',['a個のあめを3人で等分','xはyより5大きい','代金は1000円以下']]];let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    T.forEach(([title,qs],k)=>{const t={id:uid(),cls:c.id,date:ymd(new Date(Date.now()-(T.length-k)*2*864e5)),ts:String(k),title,qs,mode:k%2?'ox':'n',n:10,cnt:qs.map(()=>Math.round(5+rnd()*5)),ox:{},memo:''};if(t.mode==='ox')c.students.forEach((st,j)=>t.ox[st.id]=qs.map(()=>rnd()<.68+j*.02?'o':rnd()<.4?'t':'x'));S.tickets.push(t)});save();render()},
+  export(){download(`デグチチケット_${TODAY()}.json`,JSON.stringify(S))},
+  async import(){const f=await pickFile('.json');if(!f)return;try{const j=JSON.parse(f.text);if(j.v!==1||!j.tickets)throw 0;if(await confirmBox('今のデータを置きかえますか？','置きかえる')){S={...defaults(),...j};save();render()}}catch(e){toast('読み込めないファイルです')}},
+  async wipe(){if(await confirmBox('すべて消しますか？','消す','warn')){S=defaults();save();render()}}
+};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-tab]');if(t){S.tab=t.dataset.tab;save();render();return}
+  const el=e.target.closest('[data-mode],[data-ox],[data-qdel],[data-open],[data-dup],[data-tdel],[data-ecls],[data-dcls]');if(el){const d=el.dataset,tk=curT();
+    if(d.mode)tk.mode=d.mode;else if(d.ox){const [sid,i]=d.ox.split(':');tk.ox=tk.ox||{};const a=tk.ox[sid]=tk.ox[sid]||[];const nx={'':'o',o:'t',t:'x',x:''};a[+i]=nx[a[+i]||''];save();const y=scrollY;render();scrollTo(0,y);return}
+    else if(d.qdel!=null){tk.qs.splice(+d.qdel,1);(tk.cnt||[]).splice(+d.qdel,1);Object.values(tk.ox||{}).forEach(a=>a.splice(+d.qdel,1))}
+    else if(d.open){S.open=d.open;S.tab='today'}else if(d.dup){const o=S.tickets.find(x=>x.id===d.dup);const n={...clone(o),id:uid(),date:TODAY(),ts:String(Date.now()),cnt:[],ox:{},memo:''};S.tickets.push(n);S.open=n.id;S.tab='today'}
+    else if(d.tdel){if(!(await confirmBox('このチケットを消しますか？','消す','warn')))return;S.tickets=S.tickets.filter(x=>x.id!==d.tdel)}
+    else if(d.ecls){const x=S.classes.find(z=>z.id===d.ecls);const r=await dialogOpen('名簿',`<textarea class="inp" name="t" style="min-height:240px">${esc(x.students.map(s=>s.no+'\t'+s.name).join('\n'))}</textarea>`,[['やめる','ghost','no'],['保存','main','ok']]);if(r.v!=='ok')return;x.students=parseRoster(r.data.t).map(s=>{const o=x.students.find(z=>z.name===s.name);return {id:o?o.id:uid(),...s}})}
+    else if(d.dcls){if(!(await confirmBox('クラスとチケットを消しますか？','消す','warn')))return;S.tickets=S.tickets.filter(x=>x.cls!==d.dcls);S.classes=S.classes.filter(x=>x.id!==d.dcls);S.cur=S.classes[0]?.id||null}
+    save();render();return}
+  const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]&&!a.closest('dialog'))ACT[a.dataset.act](a)});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset,t=curT();if(el.id==='cSel'){S.cur=el.value;S.open=null}else if(el.id==='goal')S.goal=+el.value||80;else if(d.tf)t[d.tf]=el.value;else if(d.q!=null)t.qs[+d.q]=el.value;else if(d.tn!=null)t.n=el.value;else if(d.cnt!=null){t.cnt=t.cnt||[];t.cnt[+d.cnt]=el.value}else return;save();if(d.tf==='memo'||d.q!=null)return;const y=scrollY;render();scrollTo(0,y)});
+$('#logo').onclick=()=>{S.tab='today';render()};
+load();render();registerSW();
+</script>
+<script>/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('span');b.className='zm-badge';b.title='ぞえもんの先生アプリ';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span>';f.appendChild(d)}})();/*/ZM*/</script>
+</body>
+</html>

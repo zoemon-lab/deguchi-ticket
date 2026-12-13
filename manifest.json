@@ -1,0 +1,27 @@
+{
+  "name": "デグチチケット｜授業の出口チケット",
+  "short_name": "デグチチケット",
+  "description": "授業の最後に確認の問題（ふつう3問）を映すか配り、正解した人数（または一人ひとりの○×）を入れると、問題ごと・授業ごとの理解度をグラフで追えます。低かった内容は次の授業のはじめに。チケットの印刷も。",
+  "id": "/deguchi-ticket/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#7c3aed",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
